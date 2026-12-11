@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <limits.h>
 
 int main(void)
 {
@@ -11,7 +12,12 @@ int main(void)
     long long original = n;
     long long reversed = 0;
     do {
-        reversed = reversed * 10 + n % 10;
+        int digit = (int)(n % 10);
+        if (reversed > (LLONG_MAX - digit) / 10) {
+            printf("Not a palindrome\n");
+            return 0;
+        }
+        reversed = reversed * 10 + digit;
         n /= 10;
     } while (n != 0);
 
