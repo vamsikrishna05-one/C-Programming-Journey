@@ -9,12 +9,18 @@ int main(void)
         return 1;
     }
 
-    long long value = n;
-    long long reversed = 0;
+    int negative = n < 0;
+    unsigned long long value = negative
+        ? 0ULL - (unsigned long long)n
+        : (unsigned long long)n;
+    unsigned long long limit = negative
+        ? (unsigned long long)LLONG_MAX + 1ULL
+        : (unsigned long long)LLONG_MAX;
+    unsigned long long reversed = 0;
+
     while (value != 0) {
-        int digit = (int)(value % 10);
-        if (reversed > (LLONG_MAX - digit) / 10 ||
-            reversed < (LLONG_MIN - digit) / 10) {
+        unsigned int digit = (unsigned int)(value % 10);
+        if (reversed > (limit - digit) / 10) {
             printf("Reversed value is out of range.\n");
             return 1;
         }
@@ -22,6 +28,13 @@ int main(void)
         value /= 10;
     }
 
-    printf("Reversed: %lld\n", reversed);
+    long long result;
+    if (negative && reversed == (unsigned long long)LLONG_MAX + 1ULL) {
+        result = LLONG_MIN;
+    } else {
+        result = negative ? -(long long)reversed : (long long)reversed;
+    }
+
+    printf("Reversed: %lld\n", result);
     return 0;
 }
