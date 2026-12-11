@@ -3,7 +3,7 @@
 int main(void)
 {
     int n;
-    int sum = 0;
+    long long sum = 0;
 
     printf("Enter a positive integer: ");
     if (scanf("%d", &n) != 1 || n < 1) {
@@ -17,6 +17,6 @@ int main(void)
         }
     }
 
-    printf("\nSum of even numbers: %d\n", sum);
+    printf("\nSum of even numbers: %lld\n", sum);
     return 0;
 }
