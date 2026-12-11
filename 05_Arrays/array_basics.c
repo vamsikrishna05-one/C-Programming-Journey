@@ -9,7 +9,7 @@ int main(void)
     }
 
     int values[n];
-    int sum = 0;
+    long long sum = 0;
     int even_count = 0;
     int maximum, minimum;
 
@@ -29,7 +29,7 @@ int main(void)
         }
     }
 
-    printf("Sum: %d\nMaximum: %d\nMinimum: %d\n", sum, maximum, minimum);
+    printf("Sum: %lld\nMaximum: %d\nMinimum: %d\n", sum, maximum, minimum);
     printf("Even: %d\nOdd: %d\n", even_count, n - even_count);
     return 0;
 }
